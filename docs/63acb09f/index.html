@@ -61,14 +61,6 @@ h1{margin:6px 0 8px;font-size:28px;line-height:1.2}
 var S = { core: 'Núcleo', f1: 'Candidata a fase 1', f2: 'Fase 2', fut: 'Futuro', info: 'Guía' };
 var P2 = 'No está en la fase 1.';
 var DATA = [
-      { id: 'resumen', g: 'Empieza aquí', st: 'info', title: 'Cómo leer este prototipo',
-        short: 'Cada pestaña muestra lo que tendrá esa funcionalidad y lo que no. Dinos si algo está mal o falta.',
-        hasTitle: 'Lo que hemos entendido (a confirmar)',
-        has: ['Web instalable primero: se usa desde el navegador del móvil y del ordenador, y se puede instalar como app. Las tiendas de apps llegan después.', 'La comunidad sigue en Skool: la app solo tiene un botón que lleva allí.', 'Sin chat dentro de la app en la primera fase.', 'El onboarding (bienvenida guiada) queda para la fase 2.', 'El Pomodoro es solo un temporizador.', 'Los recursos son de consulta, no se rellenan.', 'Un solo calendario para libro de ficción y de no ficción.', 'Registro abierto. Quién es gratis y quién de pago lo marca el equipo a mano con los emails de compra.'],
-        notTitle: 'Lo que este prototipo no es',
-        not: ['El diseño final: colores, tipografías y logo se definen después.', 'Datos ni cuentas reales.', 'Horas ni precios: llegan cuando nos digas el orden de prioridad.'],
-        screens: [{ name: 'Recorridos principales', el: ['r:1. Registro, verificar email, entrar, crear libro, calendario', 'r:2. Libro, Mapa del éxito, sección, se guarda solo', 'r:3. Calendario, día, recursos o clase en Hotmart (se abre fuera de la app)', 'r:4. Admin: usuarias, importar compradoras, marcar de pago', 'r:5. Admin: editar un día del calendario'] }] },
-
       { id: 'cuenta', g: 'Núcleo', st: 'core', title: 'Cuenta y acceso',
         short: 'Cómo entra una alumna a la app y qué datos deja.',
         has: ['Registro libre con nombre, apellido, teléfono con prefijo de país, email y contraseña.', 'Aceptar la política de privacidad.', 'Verificar el email con un enlace antes de entrar.', 'Entrar con email y contraseña; recuperar la contraseña por email.', 'Perfil: ver y cambiar sus datos.'],
@@ -180,14 +172,14 @@ var DATA = [
         short: 'Versiones para App Store, Google Play y escritorio.',
         has: ['El mismo producto empaquetado para las tiendas.'], not: [P2, 'Requiere cuentas de desarrollador y revisión de las tiendas.'], screens: [] }
 ];
-var tab = 'resumen', checked = {}, sec = 1500, running = false;
+var tab = 'cuenta', checked = {}, sec = 1500, running = false;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function li(a){return a.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');}
 function renderNav(){
   var out='', last='';
   DATA.forEach(function(d,i){
     if(d.g!==last){out+='<p>'+esc(d.g)+'</p>';last=d.g;}
-    out+='<button data-tab="'+d.id+'"'+(d.id===tab?' aria-current="page"':'')+'><span class="n">'+i+'</span><span>'+esc(d.title)+'</span></button>';
+    out+='<button data-tab="'+d.id+'"'+(d.id===tab?' aria-current="page"':'')+'><span class="n">'+(i+1)+'</span><span>'+esc(d.title)+'</span></button>';
   });
   document.getElementById('nav').innerHTML=out;
 }
