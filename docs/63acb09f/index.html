@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alcance funcional (prototipo)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#222;background:#e9e9e9}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #222;outline-offset:2px}
+#top{background:#1f1f1f;color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#top p{margin:0;font-size:14px;line-height:1.4;flex:1 1 320px}
+.sw{padding:8px 14px;min-height:40px;font-size:14px;border:2px solid #fff;background:transparent;color:#fff}
+.sw[aria-pressed=true]{background:#fff;color:#222}
+#frame{background:#fff;width:100%;margin:0 auto;max-width:1280px;min-height:calc(100vh - 66px)}
+#frame.mobile{max-width:390px;border-left:2px solid #222;border-right:2px solid #222}
+.row{display:flex;flex-wrap:wrap;align-items:flex-start}
+nav{flex:1 1 230px;max-width:100%;padding:14px;background:#f6f6f6;border-right:1px solid #cfcfcf}
+nav p{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#555;font-weight:700}
+nav button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:8px 10px;min-height:40px;margin-bottom:3px;font-size:14px;border:1px solid transparent;background:transparent;color:#222}
+nav button[aria-current=page]{border-color:#222;background:#fff;font-weight:700}
+nav .n{color:#666;font-size:12px;min-width:20px;font-weight:400}
+main{flex:999 1 520px;min-width:0;padding:24px}
+.badge{display:inline-block;padding:3px 10px;font-size:12px;font-weight:700}
+.core{background:#222;color:#fff;border:2px solid #222}.f1{background:#fff;color:#222;border:2px solid #222}.f2{background:#fff;color:#333;border:2px dashed #555}.fut{background:#e4e4e4;color:#333;border:2px dotted #777}.info{background:#e4e4e4;color:#222;border:2px solid #aaa}
+h1{margin:6px 0 8px;font-size:28px;line-height:1.2}
+.short{margin:0 0 20px;font-size:16px;line-height:1.5;color:#333}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:20px}
+.two section{padding:14px}
+.has{border:2px solid #222;background:#fff}.not{border:2px dashed #666;background:#f6f6f6}
+.two h2{margin:0 0 8px;font-size:15px}
+.two ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:#333}
+.two li{margin-bottom:4px}
+.scr{border:1px dashed #888;padding:16px;background:#fafafa;margin-bottom:16px}
+.scr h2{margin:0 0 12px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#555}
+.items{display:flex;flex-direction:column;gap:8px;max-width:560px}
+.f{border:1px solid #666;background:#fff;padding:10px 12px;font-size:14px;color:#555;min-height:20px}
+.a{border:1px solid #666;background:#fff;padding:10px 12px;font-size:14px;color:#555;min-height:64px}
+.b{border:2px solid #222;background:#222;color:#fff;padding:10px 14px;font-size:14px;text-align:center;font-weight:600}
+.b2{border:2px dashed #222;background:#fff;color:#222;padding:10px 14px;font-size:14px;text-align:center;font-weight:600}
+.t{font-size:13px;color:#444;line-height:1.4}
+.r{border:1px solid #888;background:#fff;padding:10px 12px;font-size:14px;color:#333}
+.h{font-size:17px;font-weight:700;color:#222;margin-top:4px}
+.g{font-size:13px;font-weight:700;color:#444;border-top:1px solid #aaa;padding-top:8px;margin-top:6px}
+.x{display:flex;gap:10px;align-items:center;width:100%;padding:8px 12px;min-height:44px;font-size:14px;border:1px solid #666;background:#fff;color:#222;text-align:left}
+.x[aria-pressed=true]{background:#d9d9d9}
+.x i{width:18px;height:18px;border:2px solid #222;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none;font-style:normal}
+.pomo{max-width:320px;border:2px solid #222;background:#fff;padding:18px;text-align:center}
+.pomo .c{margin:0;font-size:52px;font-weight:700;letter-spacing:.02em}
+.pomo .m{margin:6px 0 12px;font-size:13px;color:#444;min-height:18px}
+.pomo button{padding:10px 16px;min-height:44px;border:2px solid #222;background:#fff;color:#222;font-size:14px;margin:0 4px}
+.pomo button.p{background:#222;color:#fff}
+</style>
+</head>
+<body>
+<div id="top"><p><strong>No es el diseño final.</strong> Es para entender qué tendrá cada funcionalidad y qué no. Los datos son de ejemplo.</p><div><button class="sw" id="bd" aria-pressed="true">Escritorio</button> <button class="sw" id="bm" aria-pressed="false">Móvil</button></div></div>
+<div id="frame"><div class="row"><nav id="nav" aria-label="Funcionalidades"></nav><main id="main"></main></div></div>
+<script>
+var S = { core: 'Núcleo', f1: 'Candidata a fase 1', f2: 'Fase 2', fut: 'Futuro', info: 'Guía' };
+var P2 = 'No está en la fase 1.';
+var DATA = [
+      { id: 'resumen', g: 'Empieza aquí', st: 'info', title: 'Cómo leer este prototipo',
+        short: 'Cada pestaña muestra lo que tendrá esa funcionalidad y lo que no. Dinos si algo está mal o falta.',
+        hasTitle: 'Lo que hemos entendido (a confirmar)',
+        has: ['Web instalable primero: se usa desde el navegador del móvil y del ordenador, y se puede instalar como app. Las tiendas de apps llegan después.', 'La comunidad sigue en Skool: la app solo tiene un botón que lleva allí.', 'Sin chat dentro de la app en la primera fase.', 'El onboarding (bienvenida guiada) queda para la fase 2.', 'El Pomodoro es solo un temporizador.', 'Los recursos son de consulta, no se rellenan.', 'Un solo calendario para libro de ficción y de no ficción.', 'Registro abierto. Quién es gratis y quién de pago lo marca el equipo a mano con los emails de compra.'],
+        notTitle: 'Lo que este prototipo no es',
+        not: ['El diseño final: colores, tipografías y logo se definen después.', 'Datos ni cuentas reales.', 'Horas ni precios: llegan cuando nos digas el orden de prioridad.'],
+        screens: [{ name: 'Recorridos principales', el: ['r:1. Registro, verificar email, entrar, crear libro, calendario', 'r:2. Libro, Mapa del éxito, sección, se guarda solo', 'r:3. Calendario, día, recursos o clase en Hotmart (se abre fuera de la app)', 'r:4. Admin: usuarias, importar compradoras, marcar de pago', 'r:5. Admin: editar un día del calendario'] }] },
+
+      { id: 'cuenta', g: 'Núcleo', st: 'core', title: 'Cuenta y acceso',
+        short: 'Cómo entra una alumna a la app y qué datos deja.',
+        has: ['Registro libre con nombre, apellido, teléfono con prefijo de país, email y contraseña.', 'Aceptar la política de privacidad.', 'Verificar el email con un enlace antes de entrar.', 'Entrar con email y contraseña; recuperar la contraseña por email.', 'Perfil: ver y cambiar sus datos.'],
+        not: ['Entrar con Google o redes sociales.', 'Unir con el acceso de Hotmart: las clases siguen con su propio acceso.', 'Cambiar de email sin verificarlo.'],
+        screens: [{ name: 'Crear cuenta', el: ['f:Nombre', 'f:Apellido', 'f:Teléfono (+34 600 000 000)', 'f:Email', 'f:Contraseña', 'x:Acepto la política de privacidad', 'b:Crear cuenta', 't:¿Ya tienes cuenta? Entrar · ¿Olvidaste la contraseña?'] }, { name: 'Perfil', el: ['f:Nombre y apellido', 'f:Teléfono', 'f:Email', 'b:Guardar cambios'] }] },
+
+      { id: 'libros', g: 'Núcleo', st: 'core', title: 'Libros',
+        short: 'Cada alumna puede tener varios libros. Todo lo demás (calendario, Mapa, checklist, hoja de ruta) pertenece a un libro.',
+        has: ['Lista de libros de la alumna.', 'Al crear uno se elige ficción o no ficción; eso decide qué Mapa del éxito se muestra.', 'Aviso antes de empezar un libro nuevo, porque empieza un calendario nuevo.'],
+        not: ['Compartir un libro con otra persona.', 'Cambiar el tipo de libro una vez creado (a confirmar).'],
+        screens: [{ name: 'Mis libros', el: ['r:Título del libro 1 · Ficción', 'r:Título del libro 2 · No ficción', 'b2:+ Empezar un libro nuevo'] }, { name: 'Libro nuevo', el: ['f:Título (provisional)', 'f:Tipo: Ficción / No ficción', 't:«Esto empieza un calendario nuevo. ¿Continuar?»', 'b:Crear libro'] }] },
+
+      { id: 'calendario', g: 'Candidatas a fase 1', st: 'f1', title: 'Calendario',
+        short: 'La ruta de 180 días: Saturno (escribir, días 1 a 90) y Júpiter (lanzar, días 90 a 180). Una sola plantilla para todos los libros. Aquí sí hay casillas: marcar un día como hecho.',
+        has: ['Fecha de inicio que elige la alumna.', 'Por día: casilla de hecho, palabras escritas (las anota ella) y recursos del día.', 'Enlace a la clase en Hotmart en los días que lo tengan.', 'Marcas de BONUS y de sesión.', 'Progreso = días marcados como hechos.'],
+        not: ['El calendario de clases en directo (va aparte, en Clases en directo).', 'Plantillas distintas para ficción y no ficción.', 'Que la alumna edite los títulos de los días.', 'Avisos o recordatorios (fase 2).'],
+        screens: [{ name: 'Vista general', el: ['t:Saturno · Escribir (días 1 a 90) · Júpiter · Lanzar (días 90 a 180)', 'f:Fecha de inicio: 12 ene', 't:Progreso: 4 de 180 días hechos', 'x:Día 1 · Define tu idea', 'x:Día 2 · Primer resumen', 'x:Día 3 · Tu protagonista', 'x:Día 4 · BONUS Clase en directo'] }, { name: 'Un día', el: ['h:Saturno · Día 3', 'x:Hecho', 'f:Palabras escritas hoy (número)', 'r:Recursos: guía de personajes · clase en Hotmart (enlace)'] }] },
+
+      { id: 'mapa', g: 'Candidatas a fase 1', st: 'f1', title: 'Mapa del éxito',
+        short: 'El cuaderno guiado para planificar el libro. Son campos de texto que la alumna rellena y se guardan solos; no son checklists. Los campos de abajo son de ejemplo: hay que confirmarlos contigo.',
+        has: ['Ficción: 11 secciones (primer resumen, diseño temporal, protagonista, cambio interno, narrador, personajes, escenarios, elementos dramáticos, escaleta, sinopsis comercial, referencias).', 'No ficción: estructura por definir.', 'Un texto de instrucciones en cada sección.', 'Varios personajes, escenarios y capítulos por libro, con «agregar otro».', 'Guardado automático.'],
+        not: ['Medir el avance por campos rellenos: tener un campo escrito no marca progreso.', 'Escribir el libro entero ni exportarlo a Word (fase 2).', 'Ayuda con inteligencia artificial (futuro).'],
+        screens: [
+          { name: 'Libro: resumen', el: ['h:01 Primer resumen', 't:Cuenta la historia completa, desde el punto de partida hasta el desenlace.', 'a:Resumen del libro'] },
+          { name: 'Sección con varios campos (ej. Diseño temporal)', el: ['h:02 Diseño temporal', 'a:Cómo empieza la narración', 'a:Cómo ordenas los acontecimientos', 'a:Cómo acaba'] },
+          { name: 'Ficha de personajes (varios por libro)', el: ['h:06 Ficha de personajes', 'g:Personaje 1', 'f:Nombre del personaje', 'a:Descripción', 'a:Otros datos', 'g:Personaje 2', 'f:Nombre del personaje', 'a:Descripción', 'a:Otros datos', 'b2:+ Agregar otro personaje'] },
+          { name: 'Escaleta (varios capítulos por libro)', el: ['h:09 Escaleta', 'g:Capítulo 1', 'f:Título del capítulo', 'a:Ideas, escenas y fragmentos', 'b2:+ Agregar otro capítulo'] }] },
+
+      { id: 'checklist', g: 'Candidatas a fase 1', st: 'f1', title: 'Checklist de lanzamiento',
+        short: 'Esta sí es una lista de tareas para marcar, aparte del calendario. Una por libro.',
+        has: ['Lista estratégica (54 tareas) y lista final (16 tareas).', 'Cada tarea se marca como hecha.', 'Fecha de lanzamiento del libro.'],
+        not: ['Tareas creadas por la alumna.', 'Recordatorios o avisos (fase 2).', 'Listas distintas por tipo de libro (a confirmar).'],
+        screens: [{ name: 'Checklist', el: ['f:Fecha de lanzamiento: 15 jun', 'h:Estratégico', 'x:Definir el público objetivo', 'x:Elegir título y subtítulo', 'x:Reservar la fecha de lanzamiento', 'h:Final', 'x:Revisar la ficha de la tienda', 'x:Avisar a la lista de contactos'] }] },
+
+      { id: 'ruta', g: 'Candidatas a fase 1', st: 'f1', title: 'Hoja de ruta',
+        short: 'El seguimiento de las sesiones 1 a 1 entre la alumna y la coach.',
+        has: ['Lista de sesiones, cada una con fecha.', 'Tareas que deja la coach tras la sesión.', 'Enlace a la grabación.', 'Notas de la alumna.'],
+        not: ['Agendar sesiones desde la app.', 'Videollamada dentro de la app.', 'Que la alumna cambie las tareas de la coach.'],
+        screens: [{ name: 'Sesión', el: ['h:Sesión 3 · 4 feb', 'g:Tareas de la coach', 'r:Reescribir el primer resumen', 'r:Completar la ficha del antagonista', 'f:Grabación (enlace)', 'a:Mis notas'] }] },
+
+      { id: 'recursos', g: 'Candidatas a fase 1', st: 'f1', title: 'Recursos',
+        short: 'Biblioteca de contenido y enlaces para consultar, ligada a los días del calendario.',
+        has: ['Lista agrupada por temas.', 'Contenido y enlaces de solo consulta.', 'Cada recurso aparece en los días del calendario que se indiquen.'],
+        not: ['Rellenar o subir cosas.', 'Archivos descargables.', 'Que la alumna cree sus propios recursos.'],
+        screens: [{ name: 'Lista de recursos', el: ['f:Buscar un recurso', 'g:Personajes', 'r:Guía de personajes · día 3', 'g:Estructura', 'r:Clase de estructura (enlace) · día 4'] }] },
+
+      { id: 'clases', g: 'Candidatas a fase 1', st: 'f1', title: 'Clases en directo',
+        short: 'La agenda de las clases Mastermind y Círculo.',
+        has: ['Próximas clases con fecha, hora y zona horaria.', 'Descripción y enlace para entrar.'],
+        not: ['Avisos por email o en el móvil (fase 2).', 'Reservar plaza.', 'Ver las grabaciones dentro de la app.'],
+        screens: [{ name: 'Próximas clases', el: ['r:Mastermind · jue 12 dic · 19:00 (Madrid) · Entrar', 'r:Círculo · lun 16 dic · 18:00 (Madrid) · Entrar'] }] },
+
+      { id: 'pomodoro', g: 'Candidatas a fase 1', st: 'f1', title: 'Pomodoro',
+        short: 'Un temporizador de 25 minutos para escribir concentrada. Pruébalo abajo.',
+        has: ['Cuenta atrás de 25 minutos con alarma.', 'Empezar, pausar y reiniciar.'],
+        not: ['Escribir dentro de la app.', 'Guardar palabras o historial.', 'Cambiar la duración (a confirmar).'],
+        pomodoro: true, screens: [] },
+
+      { id: 'comunidad', g: 'Candidatas a fase 1', st: 'f1', title: 'Comunidad y ayuda',
+        short: 'Un punto de salida a Skool y a soporte.',
+        has: ['Botón que abre la comunidad en Skool.', 'Botón para pedir ayuda por WhatsApp o email.'],
+        not: ['Chat ni comunidad dentro de la app (fase 2).', 'Moderación de mensajes.'],
+        screens: [{ name: 'Comunidad y ayuda', el: ['b:Ir a la comunidad en Skool (se abre fuera)', 'b2:Escribir a soporte'] }] },
+
+      { id: 'admin-usuarios', g: 'Candidatas a fase 1', st: 'f1', title: 'Admin: usuarias y accesos',
+        short: 'Donde el equipo ve quién es quién y decide quién tiene acceso de pago. Pensado para escritorio.',
+        has: ['Lista de usuarias con su rol y si son gratis o de pago.', 'Importar compradoras por email (CSV) y exportar la lista.', 'Invitar a otra persona administradora por email: recibe un enlace, elige su contraseña y entra como administradora.', 'Ver la cuenta de una alumna en solo lectura.'],
+        not: ['Invitar a alumnas: ellas se registran solas desde «Crear cuenta».', 'Cobrar ni facturar.', 'Roles intermedios con permisos limitados (se puede añadir).', 'Acceso automático desde Hotmart (fase 2).'],
+        screens: [{ name: 'Usuarias', el: ['b2:Importar compradoras (CSV)', 'b2:Invitar a una administradora (no a alumnas)', 'r:Ana P. · alumna · Pago · Ver', 'r:Lucía G. · alumna · Gratis · Ver', 'r:Marta R. · administradora'] }] },
+
+      { id: 'admin-contenido', g: 'Candidatas a fase 1', st: 'f1', title: 'Admin: contenido',
+        short: 'Para que el equipo cambie el calendario y los recursos sin ayuda técnica.',
+        has: ['Editar título, texto, enlaces y marcas de cada día del calendario.', 'Añadir, editar o quitar recursos.'],
+        not: ['Editar el Mapa del éxito ni el checklist (los cambia el desarrollador).', 'Historial de cambios.'],
+        screens: [{ name: 'Editar un día', el: ['h:Día 5', 'f:Título del día', 'a:Texto', 'f:Enlace de la clase en Hotmart', 'x:BONUS', 'x:Sesión', 'b:Guardar cambios'] }] },
+
+      { id: 'chat', g: 'Fase 2', st: 'f2', title: 'Chat',
+        short: 'Conversación dentro de la app. Hoy lo cubre Skool.',
+        has: ['Mensajes entre alumnas y con el equipo.'], not: [P2, 'Requiere moderación y avisos.'], screens: [] },
+      { id: 'comunidad-propia', g: 'Fase 2', st: 'f2', title: 'Comunidad propia',
+        short: 'Una comunidad dentro de la app en lugar de enviar a Skool.',
+        has: ['Publicaciones, comentarios y reacciones.'], not: [P2, 'En la fase 1 solo hay un botón a Skool.'], screens: [] },
+      { id: 'onboarding', g: 'Fase 2', st: 'f2', title: 'Onboarding',
+        short: 'Bienvenida guiada la primera vez que entra.',
+        has: ['Pocas pantallas que explican la app.', 'Preguntas iniciales: tipo de libro y fecha de inicio.'], not: [P2], screens: [] },
+      { id: 'logros', g: 'Fase 2', st: 'f2', title: 'Logros compartibles',
+        short: 'Imágenes para redes cuando alcanza un hito.',
+        has: ['Imagen 1080×1350 con el logro y botón de compartir.'], not: [P2], screens: [] },
+      { id: 'notificaciones', g: 'Fase 2', st: 'f2', title: 'Notificaciones y push',
+        short: 'Avisos de clases, tareas y recordatorios.',
+        has: ['Avisos por email y en el móvil.', 'Cada alumna elige cuáles recibir.'], not: [P2], screens: [] },
+      { id: 'pagos', g: 'Fase 2', st: 'f2', title: 'Pagos de suscripción',
+        short: 'Cobrar dentro de la app en lugar de por Hotmart.',
+        has: ['Planes, impuestos, facturas y pagos fallidos.'], not: [P2, 'En la fase 1 el cobro sigue en Hotmart.'], screens: [] },
+      { id: 'escribir', g: 'Fase 2', st: 'f2', title: 'Escribir en la app y exportar a Word',
+        short: 'Un editor propio con exportación.',
+        has: ['Escribir el libro dentro de la app y exportarlo a Word.', 'Contar palabras automáticamente.'], not: [P2], screens: [] },
+      { id: 'hotmart', g: 'Fase 2', st: 'f2', title: 'Acceso automático con Hotmart',
+        short: 'Que comprar en Hotmart abra el acceso de pago sin trabajo manual. (Por confirmar: depende de los servicios y funciones que Hotmart ofrezca en la cuenta de la escuela.)',
+        has: ['La compra marca a la alumna como de pago.', 'Por confirmar con Hotmart: que la cuenta permita avisar de cada compra a la app, y qué pasa con reembolsos y cancelaciones.'], not: [P2, 'En la fase 1 el equipo importa los emails a mano.'], screens: [] },
+
+      { id: 'lectura', g: 'Futuro', st: 'fut', title: 'Lista de lectura',
+        short: 'Libros recomendados y guardados por la alumna.',
+        has: ['Lista de libros con notas, guardar o marcar como leído.'], not: [P2], screens: [] },
+      { id: 'mapa-mental', g: 'Futuro', st: 'fut', title: 'Mapa mental con IA',
+        short: 'Un esquema visual generado desde lo escrito en el Mapa.',
+        has: ['Esquema de personajes y escenas.'], not: [P2, 'Tiene un coste por uso de IA.'], screens: [] },
+      { id: 'tiendas', g: 'Futuro', st: 'fut', title: 'Apps de tienda',
+        short: 'Versiones para App Store, Google Play y escritorio.',
+        has: ['El mismo producto empaquetado para las tiendas.'], not: [P2, 'Requiere cuentas de desarrollador y revisión de las tiendas.'], screens: [] }
+];
+var tab = 'resumen', checked = {}, sec = 1500, running = false;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function li(a){return a.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');}
+function renderNav(){
+  var out='', last='';
+  DATA.forEach(function(d,i){
+    if(d.g!==last){out+='<p>'+esc(d.g)+'</p>';last=d.g;}
+    out+='<button data-tab="'+d.id+'"'+(d.id===tab?' aria-current="page"':'')+'><span class="n">'+i+'</span><span>'+esc(d.title)+'</span></button>';
+  });
+  document.getElementById('nav').innerHTML=out;
+}
+function renderMain(){
+  var d=DATA.filter(function(x){return x.id===tab;})[0], h='';
+  h+='<span class="badge '+d.st+'">'+S[d.st]+'</span><h1>'+esc(d.title)+'</h1><p class="short">'+esc(d.short)+'</p>';
+  h+='<div class="two"><section class="has"><h2>'+esc(d.hasTitle||'Incluye')+'</h2><ul>'+li(d.has)+'</ul></section><section class="not"><h2>'+esc(d.notTitle||'No incluye')+'</h2><ul>'+li(d.not)+'</ul></section></div>';
+  (d.screens||[]).forEach(function(s,si){
+    h+='<section class="scr"><h2>Pantalla: '+esc(s.name)+'</h2><div class="items">';
+    s.el.forEach(function(e,ii){
+      var k=e.slice(0,e.indexOf(':')), t=e.slice(e.indexOf(':')+1);
+      if(k==='x'){var key=d.id+':'+si+':'+ii, on=!!checked[key];
+        h+='<button class="x" data-chk="'+key+'" aria-pressed="'+on+'"><i>'+(on?'✓':'')+'</i><span>'+esc(t)+'</span></button>';
+      } else h+='<div class="'+k+'">'+esc(t)+'</div>';
+    });
+    h+='</div></section>';
+  });
+  if(d.pomodoro){
+    h+='<section class="scr"><h2>Pantalla: Temporizador (pruébalo)</h2><div class="pomo"><p class="c" id="clk"></p><p class="m" id="msg"></p><button class="p" id="pt"></button><button id="pr">Reiniciar</button></div></section>';
+  }
+  document.getElementById('main').innerHTML=h;
+  clock();
+}
+function clock(){
+  var c=document.getElementById('clk'); if(!c) return;
+  var mm=('0'+Math.floor(sec/60)).slice(-2), ss=('0'+(sec%60)).slice(-2);
+  c.textContent=mm+':'+ss;
+  document.getElementById('msg').textContent= sec===0?'¡Tiempo! Aquí sonaría la alarma.':(running?'Escribiendo…':'Listo para empezar');
+  document.getElementById('pt').textContent= running?'Pausar':(sec===1500?'Empezar':'Seguir');
+}
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('button'); if(!b) return;
+  if(b.dataset.tab){tab=b.dataset.tab;renderNav();renderMain();window.scrollTo(0,0);}
+  else if(b.dataset.chk){checked[b.dataset.chk]=!checked[b.dataset.chk];renderMain();}
+  else if(b.id==='pt'){running=!running;clock();}
+  else if(b.id==='pr'){running=false;sec=1500;clock();}
+  else if(b.id==='bd'||b.id==='bm'){var m=b.id==='bm';document.getElementById('frame').className=m?'mobile':'';document.getElementById('bd').setAttribute('aria-pressed',!m);document.getElementById('bm').setAttribute('aria-pressed',m);}
+});
+setInterval(function(){if(!running)return;sec--;if(sec<=0){sec=0;running=false;}clock();},1000);
+renderNav();renderMain();
+</script>
+</body>
+</html>
