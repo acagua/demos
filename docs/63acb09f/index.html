@@ -139,11 +139,11 @@ var DATA = [
         not: ['Bloquear las notificaciones de verdad: la app solo recuerda hacerlo.', 'Escribir dentro de la app.', 'Guardar palabras o historial.', 'Cambiar las duraciones (a confirmar).'],
         pomodoro: true, screens: [] },
 
-      { id: 'chat', g: 'Fase 1', st: 'f1', title: 'Chat (mensajes directos)',
-        short: 'Una versión muy básica: conversaciones uno a uno. Los mensajes nuevos se ven al refrescar la página. La versión completa es de la fase 2.',
-        has: ['Mensajes directos uno a uno, entre alumnas y con el equipo.', 'Lista de conversaciones y conversación abierta, con texto simple.', 'Los mensajes nuevos aparecen al refrescar.'],
-        not: ['Tiempo real: no se actualiza solo.', 'Grupos o salas.', 'Avisos de mensaje nuevo, por email o en el móvil.', 'Imágenes o archivos adjuntos.', 'Moderación y bloqueo de personas.'],
-        screens: [{ name: 'Conversaciones', el: ['f:Buscar a alguien', 'r:Equipo Escrituniverso · Hola, te cuento…', 'r:Lucía G. · Gracias por el consejo'] }, { name: 'Conversación', el: ['h:Lucía G.', 'r:Lucía: ¿Cómo vas con el día 5?', 'r:Tú: Casi lo termino', 'f:Escribe un mensaje', 'b:Enviar', 't:Para ver mensajes nuevos, refresca la página.'] }] },
+      { id: 'chat', g: 'Fase 1', st: 'f1', title: 'Chat con el equipo',
+        short: 'Una sola conversación por alumna con Elsa y el equipo, como el chat con su coach, para dejar dudas. El equipo las ve y contesta por alumna. Los mensajes nuevos se ven al refrescar la página. La versión completa es de la fase 2.',
+        has: ['Alumna: una única conversación con el equipo, donde escribe sus dudas.', 'Admin: bandeja con las conversaciones de todas las alumnas, para abrir una y contestar.', 'Texto simple. Las conversaciones quedan guardadas.', 'Los mensajes nuevos aparecen al refrescar.'],
+        not: ['Chat entre alumnas.', 'Tiempo real: no se actualiza solo.', 'Grupos o salas.', 'Avisos de mensaje nuevo, por email o en el móvil (fase 2).', 'Imágenes o archivos adjuntos.', 'Asignar conversaciones a una persona del equipo ni marcarlas como resueltas.'],
+        screens: [{ name: 'Alumna: mi conversación con el equipo', el: ['h:Escribe tus dudas al equipo', 'r:Tú: ¿Puedo cambiar la fecha de inicio?', 'r:Equipo: Sí, desde el calendario.', 'f:Escribe un mensaje', 'b:Enviar', 't:Para ver respuestas nuevas, refresca la página.'] }, { name: 'Admin: bandeja de conversaciones', el: ['f:Buscar alumna', 'r:Ana P. · ¿Puedo cambiar la fecha…? · hoy', 'r:Lucía G. · Gracias por el consejo · ayer', 'r:Marta R. · Una duda sobre el Mapa · hace 3 días'] }, { name: 'Admin: conversación con una alumna', el: ['h:Ana P.', 'r:Ana: ¿Puedo cambiar la fecha de inicio?', 'r:Equipo: Sí, desde el calendario.', 'f:Escribe una respuesta', 'b:Enviar'] }] },
 
       { id: 'logros', g: 'Fase 1', st: 'f1', title: 'Logros compartibles',
         short: 'Entre 5 y 10 logros básicos, ligados a hitos de la app. Al conseguir uno, la alumna puede compartirlo en redes para dar a conocer la app.',
