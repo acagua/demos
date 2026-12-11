@@ -58,99 +58,134 @@ h1{margin:6px 0 8px;font-size:28px;line-height:1.2}
 <div id="top"><p><strong>No es el diseño final.</strong> Es para entender qué tendrá cada funcionalidad y qué no. Los datos son de ejemplo.</p><div><button class="sw" id="bd" aria-pressed="true">Escritorio</button> <button class="sw" id="bm" aria-pressed="false">Móvil</button></div></div>
 <div id="frame"><div class="row"><nav id="nav" aria-label="Funcionalidades"></nav><main id="main"></main></div></div>
 <script>
-var S = { core: 'Núcleo', f1: 'Candidata a fase 1', f2: 'Fase 2', fut: 'Futuro', info: 'Guía' };
+var S = { core: 'Núcleo', f1: 'Fase 1', f2: 'Fase 2', fut: 'Futuro', info: 'Guía' };
 var P2 = 'No está en la fase 1.';
 var DATA = [
       { id: 'cuenta', g: 'Núcleo', st: 'core', title: 'Cuenta y acceso',
-        short: 'Cómo entra una alumna a la app y qué datos deja.',
-        has: ['Registro libre con nombre, apellido, teléfono con prefijo de país, email y contraseña.', 'Aceptar la política de privacidad.', 'Verificar el email con un enlace antes de entrar.', 'Entrar con email y contraseña; recuperar la contraseña por email.', 'Perfil: ver y cambiar sus datos.'],
-        not: ['Entrar con Google o redes sociales.', 'Unir con el acceso de Hotmart: las clases siguen con su propio acceso.', 'Cambiar de email sin verificarlo.'],
-        screens: [{ name: 'Crear cuenta', el: ['f:Nombre', 'f:Apellido', 'f:Teléfono (+34 600 000 000)', 'f:Email', 'f:Contraseña', 'x:Acepto la política de privacidad', 'b:Crear cuenta', 't:¿Ya tienes cuenta? Entrar · ¿Olvidaste la contraseña?'] }, { name: 'Perfil', el: ['f:Nombre y apellido', 'f:Teléfono', 'f:Email', 'b:Guardar cambios'] }] },
+        short: 'Cómo entra una alumna a la app, qué datos deja y qué tipo de cuenta tiene.',
+        has: ['Registro libre con nombre, apellido, teléfono con prefijo de país, email y contraseña.', 'Antes de confirmar el registro, un aviso: «Recuerda usar el mismo email con el que compraste en Hotmart».', 'Aceptar la política de privacidad.', 'Verificar el email con un enlace antes de entrar.', 'Entrar con email y contraseña; recuperar la contraseña por email.', 'Perfil: ver y cambiar sus datos.', 'Tres tipos de cuenta: alumna gratis, alumna de pago y administradora. Lo que ve cada tipo se explica en «Admin: usuarias y accesos».'],
+        not: ['Entrar con Google o redes sociales.', 'Que la compra en Hotmart active el acceso de pago sola (fase 2). Por ahora el equipo gestiona las cuentas a mano.', 'Cambiar de email sin verificarlo.'],
+        screens: [{ name: 'Crear cuenta', el: ['f:Nombre', 'f:Apellido', 'f:Teléfono (+34 600 000 000)', 'f:Email', 'f:Contraseña', 'x:Acepto la política de privacidad', 't:«Recuerda usar el mismo email con el que compraste en Hotmart.»', 'b:Crear cuenta', 't:¿Ya tienes cuenta? Entrar · ¿Olvidaste la contraseña?'] }, { name: 'Perfil', el: ['f:Nombre y apellido', 'f:Teléfono', 'f:Email', 'b:Guardar cambios'] }] },
 
       { id: 'libros', g: 'Núcleo', st: 'core', title: 'Libros',
-        short: 'Cada alumna puede tener varios libros. Todo lo demás (calendario, Mapa, checklist, hoja de ruta) pertenece a un libro.',
-        has: ['Lista de libros de la alumna.', 'Al crear uno se elige ficción o no ficción; eso decide qué Mapa del éxito se muestra.', 'Aviso antes de empezar un libro nuevo, porque empieza un calendario nuevo.'],
+        short: 'Cada alumna puede tener varios libros. Todo lo demás (calendario, Mapa, avatar, project plan, checklist, hoja de ruta) pertenece a un libro, y el libro elegido decide lo que se ve.',
+        has: ['Lista de libros de la alumna. «Nuevo libro» es el punto de partida de todo lo demás.', 'Al crear uno se elige ficción o no ficción. Según el tipo cambian el calendario, el Mapa del éxito y los recursos.', 'Selector de libro en la vista general: al cambiar de libro, toda la app muestra la información de ese libro.', 'Al empezar un libro nuevo, un aviso con dos opciones: traer el avatar de otro libro o empezar el avatar de cero.', 'Aviso antes de empezar un libro nuevo, porque empieza un calendario nuevo.'],
         not: ['Compartir un libro con otra persona.', 'Cambiar el tipo de libro una vez creado (a confirmar).'],
-        screens: [{ name: 'Mis libros', el: ['r:Título del libro 1 · Ficción', 'r:Título del libro 2 · No ficción', 'b2:+ Empezar un libro nuevo'] }, { name: 'Libro nuevo', el: ['f:Título (provisional)', 'f:Tipo: Ficción / No ficción', 't:«Esto empieza un calendario nuevo. ¿Continuar?»', 'b:Crear libro'] }] },
+        screens: [{ name: 'Mis libros', el: ['r:Título del libro 1 · Ficción', 'r:Título del libro 2 · No ficción', 'b2:+ Empezar un libro nuevo'] }, { name: 'Libro nuevo', el: ['f:Título (provisional)', 'f:Tipo: Ficción / No ficción', 't:«Esto empieza un calendario nuevo. ¿Continuar?»', 'g:Avatar del libro', 'x:Traer el avatar de «Título del libro 1»', 'x:Empezar el avatar de cero', 'b:Crear libro'] }] },
 
-      { id: 'calendario', g: 'Candidatas a fase 1', st: 'f1', title: 'Calendario',
-        short: 'La ruta de 180 días: Saturno (escribir, días 1 a 90) y Júpiter (lanzar, días 90 a 180). Una sola plantilla para todos los libros. Aquí sí hay casillas: marcar un día como hecho.',
-        has: ['Fecha de inicio que elige la alumna.', 'Por día: casilla de hecho, palabras escritas (las anota ella) y recursos del día.', 'Enlace a la clase en Hotmart en los días que lo tengan.', 'Marcas de BONUS y de sesión.', 'Progreso = días marcados como hechos.'],
-        not: ['El calendario de clases en directo (va aparte, en Clases en directo).', 'Plantillas distintas para ficción y no ficción.', 'Que la alumna edite los títulos de los días.', 'Avisos o recordatorios (fase 2).'],
-        screens: [{ name: 'Vista general', el: ['t:Saturno · Escribir (días 1 a 90) · Júpiter · Lanzar (días 90 a 180)', 'f:Fecha de inicio: 12 ene', 't:Progreso: 4 de 180 días hechos', 'x:Día 1 · Define tu idea', 'x:Día 2 · Primer resumen', 'x:Día 3 · Tu protagonista', 'x:Día 4 · BONUS Clase en directo'] }, { name: 'Un día', el: ['h:Saturno · Día 3', 'x:Hecho', 'f:Palabras escritas hoy (número)', 'r:Recursos: guía de personajes · clase en Hotmart (enlace)'] }] },
+      { id: 'instalar', g: 'Núcleo', st: 'core', title: 'Instalar como app',
+        short: 'La web se puede instalar en el móvil o en el ordenador, con una ayuda paso a paso.',
+        has: ['Icono en la pantalla de inicio, igual que una app.', 'Una pantalla de ayuda con los pasos para iPhone, Android y ordenador.'],
+        not: ['Publicar en App Store o Google Play (futuro).', 'Funcionar sin conexión a internet (a confirmar).'],
+        screens: [{ name: 'Ayuda para instalar', el: ['h:Instala Escrituniverso en tu móvil', 'r:iPhone (Safari): Compartir, luego «Añadir a pantalla de inicio»', 'r:Android (Chrome): menú, luego «Instalar aplicación»', 'r:Ordenador: icono de instalar en la barra del navegador', 'b:Entendido'] }] },
 
-      { id: 'mapa', g: 'Candidatas a fase 1', st: 'f1', title: 'Mapa del éxito',
-        short: 'El cuaderno guiado para planificar el libro. Son campos de texto que la alumna rellena y se guardan solos; no son checklists. Los campos de abajo son de ejemplo: hay que confirmarlos contigo.',
-        has: ['Ficción: 11 secciones (primer resumen, diseño temporal, protagonista, cambio interno, narrador, personajes, escenarios, elementos dramáticos, escaleta, sinopsis comercial, referencias).', 'No ficción: estructura por definir.', 'Un texto de instrucciones en cada sección.', 'Varios personajes, escenarios y capítulos por libro, con «agregar otro».', 'Guardado automático.'],
-        not: ['Medir el avance por campos rellenos: tener un campo escrito no marca progreso.', 'Escribir el libro entero ni exportarlo a Word (fase 2).', 'Ayuda con inteligencia artificial (futuro).'],
+      { id: 'inicio', g: 'Fase 1', st: 'f1', title: 'Inicio y avance',
+        short: 'La primera pantalla al entrar: el libro elegido, su avance y lo que viene.',
+        has: ['Selector de libro arriba.', 'Avance general del libro: 100 % = Saturno (un tercio) + Júpiter (un tercio) + Mapa del éxito (un tercio).', 'Racha de escritura: días seguidos con palabras anotadas en el calendario.', 'Palabras escritas en total.', 'Próxima clase en directo y último logro conseguido.'],
+        not: ['Comparar con otras alumnas o rankings.', 'Gráficas avanzadas.', 'Avisos o recordatorios (fase 2).'],
+        screens: [{ name: 'Inicio', el: ['f:Libro: Título del libro 1 ▾', 'h:Avance general: 38 %', 'r:Saturno · 60 de 90 días · 22 % de 33 %', 'r:Júpiter · 10 de 90 días · 4 % de 33 %', 'r:Mapa del éxito · 4 de 11 secciones · 12 % de 33 %', 'r:Racha de escritura: 6 días seguidos', 'r:Palabras escritas: 31.400', 'r:Próxima clase: Mastermind · jue 12 dic · 19:00', 'r:Último logro: 10.000 palabras'] }] },
+
+      { id: 'calendario', g: 'Fase 1', st: 'f1', title: 'Calendario',
+        short: 'La ruta de 180 días: Saturno (escribir, días 1 a 90) y Júpiter (lanzar, días 90 a 180), más una vista con las fechas reales. Los recursos viven dentro de cada día.',
+        has: ['Un calendario para ficción y otro para no ficción, con la misma estructura y distinto contenido.', 'Saturno y Júpiter se muestran por separado, claramente distintos.', 'Júpiter es de pago: el que no es de pago lo ve bloqueado u oculto, según se decida.', 'Hay un día 0 antes del día 1.', 'Fecha de inicio que elige la alumna.', 'Por día: casilla de hecho. Al marcarla se habilita el campo de palabras escritas, que anota ella.', 'Recursos y enlaces dentro de cada día, sin sección de recursos aparte.', 'Clase grabada en Hotmart: la alumna de pago entra a la clase; la gratis llega a la página de venta.', 'Marcas de BONUS y de sesión.', 'Vista de calendario real: meses con fechas, días con palabras en verde y fechas de las clases en directo.', 'Buscador de recursos por texto y por nombre de archivo.'],
+        not: ['Archivos descargables.', 'Recursos que haya que rellenar: si alguno lo necesita, se estima aparte.', 'Que la alumna edite los títulos de los días.', 'Avisos o recordatorios (fase 2).', 'Buscar dentro del contenido de PDFs o vídeos: solo texto de la app y nombres de archivo.'],
+        screens: [{ name: 'Vista Saturno y Júpiter', el: ['t:Saturno · Escribir (días 1 a 90)   |   Júpiter · Lanzar (días 90 a 180, de pago)', 'f:Fecha de inicio: 12 ene', 't:Progreso de Saturno: 4 de 90 días hechos', 'x:Día 0 · Bienvenida', 'x:Día 1 · Define tu idea', 'x:Día 2 · Primer resumen', 'x:Día 3 · Tu protagonista', 'x:Día 4 · BONUS Clase en directo'] }, { name: 'Un día', el: ['h:Saturno · Día 3', 'x:Hecho', 'f:Palabras escritas hoy (se habilita al marcar «Hecho»)', 'r:Recursos: guía de personajes · clase en Hotmart (enlace)'] }, { name: 'Calendario real', el: ['h:Enero', 't:Días con palabras escritas en verde. Marcas de clases en directo.', 'r:Lun 12 · 1.200 palabras (verde)', 'r:Mar 13 · 800 palabras (verde)', 'r:Mié 14 · sin palabras', 'r:Jue 15 · Mastermind 19:00'] }, { name: 'Buscador de recursos', el: ['f:Buscar por texto o por nombre de archivo', 'r:Guía de personajes · día 3', 'r:Clase de estructura (enlace) · día 4'] }] },
+
+      { id: 'mapa', g: 'Fase 1', st: 'f1', title: 'Mapa del éxito',
+        short: 'El cuaderno guiado para planificar el libro. La alumna rellena campos de texto que se guardan solos y marca el estado de cada sección. Los campos de abajo son de ejemplo y hay que confirmarlos con Elsa.',
+        has: ['Ficción: 11 secciones (primer resumen, diseño temporal, protagonista, cambio interno, narrador, personajes, escenarios, elementos dramáticos, escaleta, sinopsis comercial, referencias). No ficción: estructura por definir.', 'Un texto de instrucciones en cada sección.', 'Varios personajes, escenarios y capítulos por libro, con «agregar otro».', 'Estado de cada sección: Pendiente, En proceso o Completo, que elige la alumna.', 'Avance del Mapa = secciones completas sobre el total. Entra en el avance general.', 'Una casilla de «Mapa finalizado» al terminar.', 'El plan de lanzamiento es una sección más del Mapa (sus campos están por confirmar).', 'Guardado automático.'],
+        not: ['Medir el avance por campos escritos: lo que mide es el estado que marca la alumna.', 'Escribir el libro entero ni exportarlo a Word (fase 2).', 'Ayuda con inteligencia artificial (futuro).'],
         screens: [
-          { name: 'Libro: resumen', el: ['h:01 Primer resumen', 't:Cuenta la historia completa, desde el punto de partida hasta el desenlace.', 'a:Resumen del libro'] },
-          { name: 'Sección con varios campos (ej. Diseño temporal)', el: ['h:02 Diseño temporal', 'a:Cómo empieza la narración', 'a:Cómo ordenas los acontecimientos', 'a:Cómo acaba'] },
-          { name: 'Ficha de personajes (varios por libro)', el: ['h:06 Ficha de personajes', 'g:Personaje 1', 'f:Nombre del personaje', 'a:Descripción', 'a:Otros datos', 'g:Personaje 2', 'f:Nombre del personaje', 'a:Descripción', 'a:Otros datos', 'b2:+ Agregar otro personaje'] },
-          { name: 'Escaleta (varios capítulos por libro)', el: ['h:09 Escaleta', 'g:Capítulo 1', 'f:Título del capítulo', 'a:Ideas, escenas y fragmentos', 'b2:+ Agregar otro capítulo'] }] },
+          { name: 'Lista de secciones', el: ['t:Avance del Mapa: 4 de 11 completas', 'r:01 Primer resumen · Completo', 'r:02 Diseño temporal · En proceso', 'r:03 Protagonista · Pendiente', 'r:… otras secciones', 'r:12 Plan de lanzamiento (campos por confirmar) · Pendiente', 'x:Mapa finalizado'] },
+          { name: 'Sección: primer resumen', el: ['h:01 Primer resumen', 'f:Estado: En proceso ▾', 't:Cuenta la historia completa, desde el punto de partida hasta el desenlace.', 'a:Resumen del libro'] },
+          { name: 'Sección con varios campos (ej. Diseño temporal)', el: ['h:02 Diseño temporal', 'f:Estado: Pendiente ▾', 'a:Cómo empieza la narración', 'a:Cómo ordenas los acontecimientos', 'a:Cómo acaba'] },
+          { name: 'Ficha de personajes (varios por libro)', el: ['h:06 Ficha de personajes', 'f:Estado: En proceso ▾', 'g:Personaje 1', 'f:Nombre del personaje', 'a:Descripción', 'a:Otros datos', 'g:Personaje 2', 'f:Nombre del personaje', 'a:Descripción', 'a:Otros datos', 'b2:+ Agregar otro personaje'] },
+          { name: 'Escaleta (varios capítulos por libro)', el: ['h:09 Escaleta', 'f:Estado: Pendiente ▾', 'g:Capítulo 1', 'f:Título del capítulo', 'a:Ideas, escenas y fragmentos', 'b2:+ Agregar otro capítulo'] },
+          { name: 'Plan de lanzamiento (por confirmar)', el: ['h:12 Plan de lanzamiento', 'f:Estado: Pendiente ▾', 't:Campos por definir con Elsa. Serán más campos de texto, como en las demás secciones.', 'a:Campo 1', 'a:Campo 2'] }] },
 
-      { id: 'checklist', g: 'Candidatas a fase 1', st: 'f1', title: 'Checklist de lanzamiento',
-        short: 'Esta sí es una lista de tareas para marcar, aparte del calendario. Una por libro.',
+      { id: 'avatar', g: 'Fase 1', st: 'f1', title: 'Avatar',
+        short: 'Un formulario sencillo para definir a la lectora ideal del libro. Es plano: campos de texto, sin cálculos.',
+        has: ['Un avatar por libro.', 'Al crear un libro nuevo se puede traer el avatar de otro libro y editarlo, o empezar de cero.', 'Guardado automático.'],
+        not: ['Varios avatares por libro (a confirmar).', 'Informes o exportación.'],
+        screens: [{ name: 'Avatar (campos de ejemplo)', el: ['h:Mi lectora ideal', 'f:Nombre del avatar', 'f:Edad y situación', 'a:Qué quiere conseguir', 'a:Qué problema tiene', 'a:Dónde se la encuentra', 'b:Guardar'] }] },
+
+      { id: 'plan', g: 'Fase 1', st: 'f1', title: 'Project plan',
+        short: 'La hoja de Excel de Elsa (con la Rueda de la vida de Paul Meyer) rehecha dentro de la app, para que la alumna la rellene allí. Es la pieza más grande y la menos definida: necesitamos la hoja para fijar los campos.',
+        has: ['Listas de tareas con categoría y fecha por tarea.', 'Rueda de la vida: la alumna puntúa cada área y la app dibuja la rueda.', 'Todo se rellena dentro de la app; no se descarga.', 'Una por libro.'],
+        not: ['Descargar o subir el Excel.', 'Fórmulas libres como en una hoja de cálculo: son pantallas con campos concretos.', 'Compartir el plan con la coach (a confirmar).'],
+        screens: [{ name: 'Lista de tareas', el: ['h:Plan de proyecto', 'r:Escribir el capítulo 1 · Escritura · 20 ene', 'r:Revisar el primer resumen · Revisión · 25 ene', 'b2:+ Añadir tarea', 'f:Categoría de la tarea ▾', 'f:Fecha'] }, { name: 'Rueda de la vida', el: ['h:Rueda de la vida', 'f:Salud · 7', 'f:Familia · 8', 'f:Trabajo · 5', 'f:Tiempo libre · 4', 't:Aquí se dibujaría la rueda con estas puntuaciones. Las áreas reales son las de la hoja de Elsa.'] }] },
+
+      { id: 'checklist', g: 'Fase 1', st: 'f1', title: 'Checklist de lanzamiento',
+        short: 'Una lista de tareas para marcar, aparte del calendario. Una por libro.',
         has: ['Lista estratégica (54 tareas) y lista final (16 tareas).', 'Cada tarea se marca como hecha.', 'Fecha de lanzamiento del libro.'],
         not: ['Tareas creadas por la alumna.', 'Recordatorios o avisos (fase 2).', 'Listas distintas por tipo de libro (a confirmar).'],
         screens: [{ name: 'Checklist', el: ['f:Fecha de lanzamiento: 15 jun', 'h:Estratégico', 'x:Definir el público objetivo', 'x:Elegir título y subtítulo', 'x:Reservar la fecha de lanzamiento', 'h:Final', 'x:Revisar la ficha de la tienda', 'x:Avisar a la lista de contactos'] }] },
 
-      { id: 'ruta', g: 'Candidatas a fase 1', st: 'f1', title: 'Hoja de ruta',
+      { id: 'ruta', g: 'Fase 1', st: 'f1', title: 'Hoja de ruta',
         short: 'El seguimiento de las sesiones 1 a 1 entre la alumna y la coach.',
         has: ['Lista de sesiones, cada una con fecha.', 'Tareas que deja la coach tras la sesión.', 'Enlace a la grabación.', 'Notas de la alumna.'],
         not: ['Agendar sesiones desde la app.', 'Videollamada dentro de la app.', 'Que la alumna cambie las tareas de la coach.'],
         screens: [{ name: 'Sesión', el: ['h:Sesión 3 · 4 feb', 'g:Tareas de la coach', 'r:Reescribir el primer resumen', 'r:Completar la ficha del antagonista', 'f:Grabación (enlace)', 'a:Mis notas'] }] },
 
-      { id: 'recursos', g: 'Candidatas a fase 1', st: 'f1', title: 'Recursos',
-        short: 'Biblioteca de contenido y enlaces para consultar, ligada a los días del calendario.',
-        has: ['Lista agrupada por temas.', 'Contenido y enlaces de solo consulta.', 'Cada recurso aparece en los días del calendario que se indiquen.'],
-        not: ['Rellenar o subir cosas.', 'Archivos descargables.', 'Que la alumna cree sus propios recursos.'],
-        screens: [{ name: 'Lista de recursos', el: ['f:Buscar un recurso', 'g:Personajes', 'r:Guía de personajes · día 3', 'g:Estructura', 'r:Clase de estructura (enlace) · día 4'] }] },
+      { id: 'clases', g: 'Fase 1', st: 'f1', title: 'Clases en directo',
+        short: 'Solo la próxima clase, con un botón para entrar y otro para añadirla al calendario del móvil.',
+        has: ['Se muestra solo la próxima clase, con fecha, hora y zona horaria.', 'Botón que abre el enlace de la clase (Zoom u otro).', 'Opción de añadir al calendario (Google, Apple u otros).', 'Las fechas de las clases aparecen en el calendario real.'],
+        not: ['Una lista de muchas clases.', 'Avisos por email o en el móvil (fase 2).', 'Reservar plaza.', 'Ver las grabaciones dentro de la app (van en el día del calendario).'],
+        screens: [{ name: 'Próxima clase', el: ['h:Mastermind · jue 12 dic · 19:00 (Madrid)', 'b:Entrar a la clase', 'b2:Añadir a mi calendario'] }] },
 
-      { id: 'clases', g: 'Candidatas a fase 1', st: 'f1', title: 'Clases en directo',
-        short: 'La agenda de las clases Mastermind y Círculo.',
-        has: ['Próximas clases con fecha, hora y zona horaria.', 'Descripción y enlace para entrar.'],
-        not: ['Avisos por email o en el móvil (fase 2).', 'Reservar plaza.', 'Ver las grabaciones dentro de la app.'],
-        screens: [{ name: 'Próximas clases', el: ['r:Mastermind · jue 12 dic · 19:00 (Madrid) · Entrar', 'r:Círculo · lun 16 dic · 18:00 (Madrid) · Entrar'] }] },
-
-      { id: 'pomodoro', g: 'Candidatas a fase 1', st: 'f1', title: 'Pomodoro',
-        short: 'Un temporizador de 25 minutos para escribir concentrada. Pruébalo abajo.',
-        has: ['Cuenta atrás de 25 minutos con alarma.', 'Empezar, pausar y reiniciar.'],
-        not: ['Escribir dentro de la app.', 'Guardar palabras o historial.', 'Cambiar la duración (a confirmar).'],
+      { id: 'pomodoro', g: 'Fase 1', st: 'f1', title: 'Pomodoro',
+        short: 'Un temporizador para escribir concentrada: 4 bloques de 25 minutos con descansos de 5. Pruébalo abajo.',
+        has: ['Cuenta atrás de 25 minutos con alarma.', 'Descanso de 5 minutos entre bloques, con un mensaje distinto.', 'Un ciclo completo son 4 pomodoros.', 'Antes de empezar, un recordatorio de desactivar las notificaciones del móvil.', 'Empezar, pausar y reiniciar.'],
+        not: ['Bloquear las notificaciones de verdad: la app solo recuerda hacerlo.', 'Escribir dentro de la app.', 'Guardar palabras o historial.', 'Cambiar las duraciones (a confirmar).'],
         pomodoro: true, screens: [] },
 
-      { id: 'comunidad', g: 'Candidatas a fase 1', st: 'f1', title: 'Comunidad y ayuda',
+      { id: 'chat', g: 'Fase 1', st: 'f1', title: 'Chat (mensajes directos)',
+        short: 'Una versión muy básica: conversaciones uno a uno. Los mensajes nuevos se ven al refrescar la página. La versión completa es de la fase 2.',
+        has: ['Mensajes directos uno a uno, entre alumnas y con el equipo.', 'Lista de conversaciones y conversación abierta, con texto simple.', 'Los mensajes nuevos aparecen al refrescar.'],
+        not: ['Tiempo real: no se actualiza solo.', 'Grupos o salas.', 'Avisos de mensaje nuevo, por email o en el móvil.', 'Imágenes o archivos adjuntos.', 'Moderación y bloqueo de personas.'],
+        screens: [{ name: 'Conversaciones', el: ['f:Buscar a alguien', 'r:Equipo Escrituniverso · Hola, te cuento…', 'r:Lucía G. · Gracias por el consejo'] }, { name: 'Conversación', el: ['h:Lucía G.', 'r:Lucía: ¿Cómo vas con el día 5?', 'r:Tú: Casi lo termino', 'f:Escribe un mensaje', 'b:Enviar', 't:Para ver mensajes nuevos, refresca la página.'] }] },
+
+      { id: 'logros', g: 'Fase 1', st: 'f1', title: 'Logros compartibles',
+        short: 'Entre 5 y 10 logros básicos, ligados a hitos de la app. Al conseguir uno, la alumna puede compartirlo en redes para dar a conocer la app.',
+        has: ['De 5 a 10 logros fijos, por ejemplo: primer día hecho, racha de 7 días, 10.000 palabras, 50.000 palabras, Mapa finalizado, Saturno completo.', 'Al alcanzar un hito aparece el logro con opciones de compartir.', 'Una imagen con el logro y el enlace a la app para que nuevas personas se registren.', 'Pantalla «Mis logros» con los conseguidos y los que faltan.'],
+        not: ['Más de 10 logros ni logros hechos a medida (fase 2).', 'Rankings o comparar con otras alumnas.', 'Que la app publique sola en redes: comparte la alumna.'],
+        screens: [{ name: 'Logro conseguido', el: ['h:¡50.000 palabras!', 'r:Imagen del logro con el nombre de la alumna', 'b:Compartir en redes', 'b2:Cerrar'] }, { name: 'Mis logros', el: ['r:Primer día hecho · conseguido', 'r:Racha de 7 días · conseguido', 'r:50.000 palabras · falta poco', 'r:Mapa finalizado · pendiente'] }] },
+
+      { id: 'propuestas', g: 'Fase 1', st: 'f1', title: 'Propuestas',
+        short: 'Sustituye a la antigua sección de recursos generales: una sección con las propuestas de Elsa, de contenido gratuito y de pago.',
+        has: ['Lista de propuestas con enlaces a las páginas de venta de Elsa.', 'Contenido gratuito y contenido de venta, con los cursos de Skool como producto de venta (se abren fuera de la app).', 'El equipo las edita desde el panel de administración.'],
+        not: ['Cobrar dentro de la app (fase 2).', 'Ver los cursos de Skool dentro de la app.'],
+        screens: [{ name: 'Propuestas', el: ['g:Gratis', 'r:Guía gratuita · Abrir', 'g:De pago', 'r:Curso en Skool · Ver página de venta', 'r:Programa de acompañamiento · Ver página de venta'] }] },
+
+      { id: 'comunidad', g: 'Fase 1', st: 'f1', title: 'Comunidad y ayuda',
         short: 'Un punto de salida a Skool y a soporte.',
         has: ['Botón que abre la comunidad en Skool.', 'Botón para pedir ayuda por WhatsApp o email.'],
-        not: ['Chat ni comunidad dentro de la app (fase 2).', 'Moderación de mensajes.'],
+        not: ['Comunidad dentro de la app (fase 2).', 'Moderación de mensajes.'],
         screens: [{ name: 'Comunidad y ayuda', el: ['b:Ir a la comunidad en Skool (se abre fuera)', 'b2:Escribir a soporte'] }] },
 
-      { id: 'admin-usuarios', g: 'Candidatas a fase 1', st: 'f1', title: 'Admin: usuarias y accesos',
-        short: 'Donde el equipo ve quién es quién y decide quién tiene acceso de pago. Pensado para escritorio.',
-        has: ['Lista de usuarias con su rol y si son gratis o de pago.', 'Importar compradoras por email (CSV) y exportar la lista.', 'Invitar a otra persona administradora por email: recibe un enlace, elige su contraseña y entra como administradora.', 'Ver la cuenta de una alumna en solo lectura.'],
-        not: ['Invitar a alumnas: ellas se registran solas desde «Crear cuenta».', 'Cobrar ni facturar.', 'Roles intermedios con permisos limitados (se puede añadir).', 'Acceso automático desde Hotmart (fase 2).'],
-        screens: [{ name: 'Usuarias', el: ['b2:Importar compradoras (CSV)', 'b2:Invitar a una administradora (no a alumnas)', 'r:Ana P. · alumna · Pago · Ver', 'r:Lucía G. · alumna · Gratis · Ver', 'r:Marta R. · administradora'] }] },
+      { id: 'admin-usuarios', g: 'Fase 1', st: 'f1', title: 'Admin: usuarias y accesos',
+        short: 'Donde el equipo ve quién es quién, decide quién tiene acceso de pago y consulta el avance de las alumnas. Pensado para escritorio.',
+        has: ['Lista de usuarias con su rol y si son gratis o de pago. Las cuentas se gestionan a mano.', 'Acceso según el rol: cada función aparece habilitada, bloqueada (visible con candado) u oculta, según sea alumna gratis, de pago o administradora. Las reglas las fija el desarrollador.', 'Importar compradoras por email (CSV) y exportar la lista.', 'Invitar a otra persona administradora por email: recibe un enlace, elige su contraseña y entra como administradora.', 'Ver la cuenta y el avance de una alumna en solo lectura (Elsa ve lo que ve la alumna).'],
+        not: ['Invitar a alumnas: ellas se registran solas desde «Crear cuenta».', 'Cobrar ni facturar.', 'Que el administrador cambie las reglas de acceso (las cambia el desarrollador).', 'Roles intermedios con permisos limitados (se puede añadir).', 'Acceso automático desde Hotmart (fase 2).'],
+        screens: [{ name: 'Usuarias', el: ['b2:Importar compradoras (CSV)', 'b2:Invitar a una administradora (no a alumnas)', 'r:Ana P. · alumna · Pago · Ver avance', 'r:Lucía G. · alumna · Gratis · Ver avance', 'r:Marta R. · administradora'] }, { name: 'Acceso por rol (ejemplo)', el: ['r:Saturno · gratis: habilitado · de pago: habilitado', 'r:Júpiter · gratis: bloqueado · de pago: habilitado', 'r:Resto de funciones · por definir con Elsa'] }] },
 
-      { id: 'admin-contenido', g: 'Candidatas a fase 1', st: 'f1', title: 'Admin: contenido',
-        short: 'Para que el equipo cambie el calendario y los recursos sin ayuda técnica.',
-        has: ['Editar título, texto, enlaces y marcas de cada día del calendario.', 'Añadir, editar o quitar recursos.'],
+      { id: 'admin-contenido', g: 'Fase 1', st: 'f1', title: 'Admin: contenido',
+        short: 'Para que el equipo cambie el calendario, las clases y las propuestas sin ayuda técnica.',
+        has: ['Editar título, texto, enlaces, recursos y marcas de cada día de los calendarios de ficción y de no ficción.', 'Cargar la próxima clase en directo con su fecha, hora y enlace.', 'Añadir, editar o quitar propuestas.'],
         not: ['Editar el Mapa del éxito ni el checklist (los cambia el desarrollador).', 'Historial de cambios.'],
-        screens: [{ name: 'Editar un día', el: ['h:Día 5', 'f:Título del día', 'a:Texto', 'f:Enlace de la clase en Hotmart', 'x:BONUS', 'x:Sesión', 'b:Guardar cambios'] }] },
+        screens: [{ name: 'Editar un día', el: ['f:Calendario: Ficción ▾', 'h:Día 5', 'f:Título del día', 'a:Texto', 'f:Enlace de la clase en Hotmart', 'f:Recursos del día', 'x:BONUS', 'x:Sesión', 'b:Guardar cambios'] }] },
 
-      { id: 'chat', g: 'Fase 2', st: 'f2', title: 'Chat',
-        short: 'Conversación dentro de la app. Hoy lo cubre Skool.',
-        has: ['Mensajes entre alumnas y con el equipo.'], not: [P2, 'Requiere moderación y avisos.'], screens: [] },
+      { id: 'chat2', g: 'Fase 2', st: 'f2', title: 'Chat completo',
+        short: 'La versión mejorada del chat de la fase 1.',
+        has: ['Tiempo real, sin refrescar.', 'Grupos o salas y avisos de mensaje nuevo.', 'Moderación y bloqueo.', 'Imágenes y archivos adjuntos.'], not: [P2], screens: [] },
       { id: 'comunidad-propia', g: 'Fase 2', st: 'f2', title: 'Comunidad propia',
         short: 'Una comunidad dentro de la app en lugar de enviar a Skool.',
         has: ['Publicaciones, comentarios y reacciones.'], not: [P2, 'En la fase 1 solo hay un botón a Skool.'], screens: [] },
       { id: 'onboarding', g: 'Fase 2', st: 'f2', title: 'Onboarding',
         short: 'Bienvenida guiada la primera vez que entra.',
         has: ['Pocas pantallas que explican la app.', 'Preguntas iniciales: tipo de libro y fecha de inicio.'], not: [P2], screens: [] },
-      { id: 'logros', g: 'Fase 2', st: 'f2', title: 'Logros compartibles',
-        short: 'Imágenes para redes cuando alcanza un hito.',
-        has: ['Imagen 1080×1350 con el logro y botón de compartir.'], not: [P2], screens: [] },
       { id: 'notificaciones', g: 'Fase 2', st: 'f2', title: 'Notificaciones y push',
-        short: 'Avisos de clases, tareas y recordatorios.',
+        short: 'Avisos de clases, tareas, mensajes y recordatorios.',
         has: ['Avisos por email y en el móvil.', 'Cada alumna elige cuáles recibir.'], not: [P2], screens: [] },
       { id: 'pagos', g: 'Fase 2', st: 'f2', title: 'Pagos de suscripción',
         short: 'Cobrar dentro de la app en lugar de por Hotmart.',
@@ -172,7 +207,7 @@ var DATA = [
         short: 'Versiones para App Store, Google Play y escritorio.',
         has: ['El mismo producto empaquetado para las tiendas.'], not: [P2, 'Requiere cuentas de desarrollador y revisión de las tiendas.'], screens: [] }
 ];
-var tab = 'cuenta', checked = {}, sec = 1500, running = false;
+var tab = 'cuenta', checked = {}, sec = 1500, running = false, mode = 'f', n = 1, fin = false;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function li(a){return a.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');}
 function renderNav(){
@@ -205,20 +240,33 @@ function renderMain(){
 }
 function clock(){
   var c=document.getElementById('clk'); if(!c) return;
-  var mm=('0'+Math.floor(sec/60)).slice(-2), ss=('0'+(sec%60)).slice(-2);
+  var mm=('0'+Math.floor(sec/60)).slice(-2), ss=('0'+(sec%60)).slice(-2), m;
   c.textContent=mm+':'+ss;
-  document.getElementById('msg').textContent= sec===0?'¡Tiempo! Aquí sonaría la alarma.':(running?'Escribiendo…':'Listo para empezar');
-  document.getElementById('pt').textContent= running?'Pausar':(sec===1500?'Empezar':'Seguir');
+  if(fin) m='¡Completaste los 4 pomodoros! Aquí sonaría la alarma final.';
+  else if(mode==='b') m='Descanso de 5 minutos · Levántate, estírate y bebe agua. (Texto por definir)';
+  else if(!running && sec===1500 && n===1) m='Antes de empezar: activa No molestar en tu móvil. (Texto por definir)';
+  else m='Pomodoro '+n+' de 4 · '+(running?'Escribiendo…':'En pausa');
+  document.getElementById('msg').textContent=m;
+  document.getElementById('pt').textContent= fin?'Empezar de nuevo':(running?'Pausar':((sec===1500&&mode==='f'&&n===1)?'Empezar':'Seguir'));
+}
+function resetPomo(){running=false;mode='f';n=1;sec=1500;fin=false;}
+function tick(){
+  if(!running) return; sec--;
+  if(sec<=0){
+    if(mode==='f'){ if(n===4){running=false;fin=true;sec=0;} else {mode='b';sec=300;} }
+    else {mode='f';n++;sec=1500;}
+  }
+  clock();
 }
 document.addEventListener('click',function(ev){
   var b=ev.target.closest('button'); if(!b) return;
   if(b.dataset.tab){tab=b.dataset.tab;renderNav();renderMain();window.scrollTo(0,0);}
   else if(b.dataset.chk){checked[b.dataset.chk]=!checked[b.dataset.chk];renderMain();}
-  else if(b.id==='pt'){running=!running;clock();}
-  else if(b.id==='pr'){running=false;sec=1500;clock();}
+  else if(b.id==='pt'){if(fin){resetPomo();running=true;}else{running=!running;}clock();}
+  else if(b.id==='pr'){resetPomo();clock();}
   else if(b.id==='bd'||b.id==='bm'){var m=b.id==='bm';document.getElementById('frame').className=m?'mobile':'';document.getElementById('bd').setAttribute('aria-pressed',!m);document.getElementById('bm').setAttribute('aria-pressed',m);}
 });
-setInterval(function(){if(!running)return;sec--;if(sec<=0){sec=0;running=false;}clock();},1000);
+setInterval(tick,1000);
 renderNav();renderMain();
 </script>
 </body>
